@@ -10,6 +10,11 @@ set "WINDOWS="
 set "ARRANQUE="
 set "DISCOS="
 
+echo [CONTROL] Usuario de ejecucion:
+whoami
+echo [CONTROL] SID:
+whoami /user
+
 for /f "tokens=*" %%A in ('ver') do set "WINDOWS=%%A"
 
 for /f "tokens=2 delims==" %%A in ('wmic os get LastBootUpTime /value 2^>nul') do set "ARRANQUE=%%A"
